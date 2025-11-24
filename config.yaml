@@ -1,0 +1,65 @@
+mcp_crazyflie:
+  # Configuration USB & Radio
+  radio:
+    auto_detect: true
+    vendor_id: 0x1915  # Bitcraze
+    product_id: 0x7777  # Crazyradio 2.0
+    scan_interval_s: 5
+
+  # Connexion aux drones
+  connection:
+    auto_scan_on_start: true
+    auto_connect_known_drones: false
+    reconnect_attempts: 5
+    reconnect_delay_s: 2.0
+    connection_timeout_s: 5.0
+    max_concurrent_drones: 10
+
+  # Sécurité
+  safety:
+    emergency_stop_on_low_battery: true
+    battery_warning_threshold_v: 3.2
+    battery_critical_threshold_v: 3.0
+    min_battery_for_flight_v: 3.1
+    max_flight_height_m: 2.5
+    max_flight_velocity_m_s: 2.0
+    enable_geofencing: false
+
+  # Motion Capture
+  mocap:
+    enabled: false
+    system: "custom"  # custom, optitrack, vicon, qualisys
+    server_ip: "127.0.0.1"
+    server_port: 1511
+    update_rate_hz: 120
+    coordinate_system: "world"  # world, local
+
+  # AI Deck Configuration
+  ai_deck:
+    auto_detect: true
+    wifi_auto_connect: false
+    default_camera_fps: 15
+    default_resolution: "QQVGA"  # QQVGA (160x120) ou QVGA (320x240)
+    default_format: "grayscale"  # grayscale, rgb565, jpeg
+    wifi_ssid: "Bitcraze-AIDECK"
+    wifi_password: ""
+
+  # Logging
+  logging:
+    log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+    save_to_file: true
+    log_directory: "./logs"
+    max_log_size_mb: 100
+    keep_logs_days: 30
+
+  # Performance
+  performance:
+    thread_pool_size: 4
+    async_timeout_s: 30.0
+    max_queued_commands: 100
+
+  # State Persistence
+  persistence:
+    enabled: true
+    state_file: "./state.json"
+    auto_save_interval_s: 10

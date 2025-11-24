@@ -1,0 +1,275 @@
+{
+  "name": "Crazyflie MCP Server",
+  "version": "0.1.0",
+  "description": "MCP server for controlling Crazyflie drones with Motion Capture and AI Deck support",
+  "author": "Crazyflie Developer",
+  "license": "MIT",
+
+  "mcp": {
+    "name": "crazyflie-mcp",
+    "description": "Control Crazyflie drones with MCP",
+    "tools": {
+      "connection": {
+        "cf_scan_drones": {
+          "description": "Scan for available Crazyflie drones on all radio channels",
+          "parameters": {
+            "channels": {
+              "type": "array",
+              "items": {"type": "integer"},
+              "description": "List of channels to scan (0-125), optional"
+            },
+            "timeout_seconds": {
+              "type": "number",
+              "description": "Scan timeout in seconds",
+              "default": 5
+            }
+          }
+        },
+        "cf_connect": {
+          "description": "Connect to a Crazyflie drone",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI (e.g., radio://0/80/2M/E7E7E7E7E7)"
+            },
+            "auto_reconnect": {
+              "type": "boolean",
+              "description": "Enable automatic reconnection on disconnect",
+              "default": true
+            }
+          }
+        },
+        "cf_disconnect": {
+          "description": "Disconnect from a Crazyflie drone",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            },
+            "force": {
+              "type": "boolean",
+              "description": "Force disconnect",
+              "default": false
+            }
+          }
+        },
+        "cf_list_connected": {
+          "description": "List all connected drones and their status"
+        },
+        "cf_get_radio_status": {
+          "description": "Get Crazyradio 2.0 USB dongle status"
+        }
+      },
+
+      "flight": {
+        "flight_takeoff": {
+          "description": "Automated takeoff to specified height",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Takeoff height in meters",
+              "default": 0.5
+            },
+            "duration_s": {
+              "type": "number",
+              "description": "Takeoff duration in seconds",
+              "default": 2.0
+            }
+          }
+        },
+        "flight_land": {
+          "description": "Automated landing",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            },
+            "duration_s": {
+              "type": "number",
+              "description": "Landing duration in seconds",
+              "default": 2.0
+            }
+          }
+        },
+        "flight_goto": {
+          "description": "Move drone to absolute position",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            },
+            "x": {
+              "type": "number",
+              "description": "X position in meters"
+            },
+            "y": {
+              "type": "number",
+              "description": "Y position in meters"
+            },
+            "z": {
+              "type": "number",
+              "description": "Z position in meters (height)"
+            },
+            "yaw": {
+              "type": "number",
+              "description": "Yaw orientation in degrees",
+              "default": 0
+            },
+            "duration_s": {
+              "type": "number",
+              "description": "Movement duration in seconds",
+              "default": 2.0
+            }
+          }
+        },
+        "flight_emergency_stop": {
+          "description": "Emergency stop - cuts motors immediately",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI, or null for all drones"
+            }
+          }
+        },
+        "flight_get_position": {
+          "description": "Get current drone position and attitude",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            }
+          }
+        }
+      },
+
+      "logging": {
+        "log_get_telemetry": {
+          "description": "Get complete telemetry snapshot from drone",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            }
+          }
+        },
+        "log_get_variables": {
+          "description": "List available logging variables on drone",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            },
+            "filter": {
+              "type": "string",
+              "description": "Regex filter pattern",
+              "default": ".*"
+            }
+          }
+        }
+      },
+
+      "parameters": {
+        "param_list": {
+          "description": "List drone parameters",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            }
+          }
+        }
+      },
+
+      "motion_capture": {
+        "mocap_send_position": {
+          "description": "Send external position (Motion Capture) to drone",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            },
+            "x": {
+              "type": "number",
+              "description": "X position in meters"
+            },
+            "y": {
+              "type": "number",
+              "description": "Y position in meters"
+            },
+            "z": {
+              "type": "number",
+              "description": "Z position in meters"
+            },
+            "qx": {
+              "type": "number",
+              "description": "Quaternion X",
+              "default": 0
+            },
+            "qy": {
+              "type": "number",
+              "description": "Quaternion Y",
+              "default": 0
+            },
+            "qz": {
+              "type": "number",
+              "description": "Quaternion Z",
+              "default": 0
+            },
+            "qw": {
+              "type": "number",
+              "description": "Quaternion W",
+              "default": 1
+            }
+          }
+        }
+      },
+
+      "ai_deck": {
+        "ai_deck_detect": {
+          "description": "Detect if AI Deck is present and functional",
+          "parameters": {
+            "uri": {
+              "type": "string",
+              "description": "Drone URI"
+            }
+          }
+        }
+      },
+
+      "diagnostics": {
+        "diag_get_error_log": {
+          "description": "Get error history and diagnostics",
+          "parameters": {
+            "max_errors": {
+              "type": "integer",
+              "description": "Maximum number of errors to return",
+              "default": 50
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "setup": {
+    "requirements_file": "requirements.txt",
+    "python_version": "3.8+",
+    "post_install": [
+      "Install cflib: pip install cflib",
+      "Install MCP SDK: pip install mcp",
+      "Install PyUSB: pip install pyusb libusb1"
+    ]
+  },
+
+  "quickstart": {
+    "1_setup": "pip install -r requirements.txt",
+    "2_connect_radio": "Plug in Crazyradio 2.0 USB dongle",
+    "3_install_drivers": "Install Crazyradio drivers (platform-specific)",
+    "4_start_server": "python mcp_server.py",
+    "5_use_with_claude": "The server exposes MCP tools to Claude Code for drone control"
+  }
+}
